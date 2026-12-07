@@ -23,8 +23,8 @@ public:
     const int &operator[](size_t index) const;
     int &At(size_t index);
     const int &At(size_t index) const;
-    int Size() const;
-    int Capacity() const;
+    size_t Size() const;
+    size_t Capacity() const;
     void PushBack(int element);
     void PopBack();
     void Clear();

@@ -1,5 +1,6 @@
 #include "vector_impl.h"
 #include <algorithm>
+#include <ostream>
 
 Vector::Vector() = default;
 
@@ -37,7 +38,7 @@ void Vector::Swap(Vector &vector)
 {
     std::swap(data_, vector.data_);
     std::swap(capacity_, vector.capacity_);
-    std::swap(data_, vector.data_);
+    std::swap(size_, vector.size_);
 }
 
 int &Vector::operator[](size_t index)
@@ -64,12 +65,12 @@ const int &Vector::At(size_t index) const
     return data_[index];
 }
 
-int Vector::Size() const
+size_t Vector::Size() const
 {
     return size_;
 }
 
-int Vector::Capacity() const
+size_t Vector::Capacity() const
 {
     return capacity_;
 }
@@ -113,9 +114,12 @@ void Vector::Reserve(size_t capacity)
 std::ostream &operator<<(std::ostream &stream, const Vector &vector)
 {
     stream << '[';
-    for (size_t i = 0; i < vector.Size() - 1; i++)
-        stream << vector[i] << ", ";
-    stream << vector[vector.Size() - 1];
+    if (vector.Size() > 0)
+    {
+        for (size_t i = 0; i < vector.Size() - 1; i++)
+            stream << vector[i] << ", ";
+        stream << vector[vector.Size() - 1];
+    }
     stream << ']';
     return stream;
 }
